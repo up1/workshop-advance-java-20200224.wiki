@@ -63,6 +63,7 @@ class UserControllerTest {
 ```
 $gradlew test
 ```
+And see test result in file `build/reports/tests/test/index.html`
 
 ## Step 4 :: Controller Testing with @MockWebMVC
 
