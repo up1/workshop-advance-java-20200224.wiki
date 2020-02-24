@@ -321,3 +321,77 @@ $gradlew test
 ```
 
 ## Step 8 :: Gateway Testing with [WireMock](http://wiremock.org/)
+Read document at [Spring Cloud Contract + WireMock](https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#features-wiremock)
+
+**Add dependency in build.gradle file**
+```
+dependencies {
+	...
+	testImplementation 'com.github.tomakehurst:wiremock:2.26.0'
+
+}
+```
+
+**Create file PostGateway.java**
+```
+@Component
+public class PostGateway {
+
+    private final RestTemplate restTemplate;
+    private final String postApiUrl;
+
+    @Autowired
+    public PostGateway(final RestTemplate restTemplate,
+                       @Value("${post.api.url}") final String postApiUrl) {
+        this.restTemplate = restTemplate;
+        this.postApiUrl = postApiUrl;
+    }
+
+    public Optional<PostResponse> getPostById(int id) {
+        String url = String.format("%s/posts/%d", postApiUrl, id);
+
+        try {
+            return Optional.ofNullable(restTemplate.getForObject(url, PostResponse.class));
+        } catch (RestClientException e) {
+            return Optional.empty();
+        }
+    }
+
+}
+```
+
+**Modify file /resources/application.properties**
+```
+post.api.url=https://jsonplaceholder.typicode.com
+
+```
+
+**Create RestTemplate bean in Day2Application.java**
+```
+@SpringBootApplication
+public class Day2Application {
+	...
+	@Bean
+	public RestTemplate restTemplate() {
+		return new RestTemplateBuilder().build();
+	}
+
+}
+```
+
+**Create Gateway testing :: Integration testing**
+```
+@SpringBootTest
+class PostGatewayTest {
+
+    @Autowired
+    private PostGateway postGateway;
+
+    @Test
+    void getPostById() {
+        Optional<PostResponse> postResponse = postGateway.getPostById(1);
+        assertEquals(1, postResponse.get().getId());
+        assertEquals(1, postResponse.get().getUserId());
+    }
+}
+```
