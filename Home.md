@@ -292,8 +292,32 @@ class UserControllerTest {
 
 UserServiceTest :: working with Repository layer
 ```
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Test
+    void getUserById() {
+        User stubUser = new User();
+        stubUser.setId(1);
+        stubUser.setName("Demo name");
+        given(userRepository.findById(1))
+                .willReturn(Optional.of(stubUser));
+
+        UserService userService = new UserService(userRepository);
+        UserResponse result = userService.getUserById(1);
+        assertEquals(1, result.getId());
+        assertEquals("Demo name", result.getName());
+    }
+    
+}
 ```
 
-
+**Run all test in command line Again !!**
+```
+$gradlew test
+```
 
 ## Step 8 :: Gateway Testing with [WireMock](http://wiremock.org/)
