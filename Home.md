@@ -158,6 +158,30 @@ $gradlew test
 
 > Your task = Make all tests pass !!!
 
+### Try to fix your test !!!
+```
+@WebMvcTest(UserController.class)
+class UserControllerWebMvcTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @MockBean
+    private UserService userService;
+
+    @Test
+    void getUserById() throws Exception {
+        UserResponse stubUserResponse = new UserResponse();
+        stubUserResponse.setId(1);
+        stubUserResponse.setName("Demo name");
+        given(userService.getUserById(1))
+                .willReturn(stubUserResponse);
+
+       ...
+    }
+}
+```
+
 ## Step 6 :: Repository Testing with @DataJPA testing
 
 
