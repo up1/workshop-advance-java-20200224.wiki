@@ -182,7 +182,56 @@ class UserControllerWebMvcTest {
 }
 ```
 
-## Step 6 :: Repository Testing with @DataJPA testing
+## Step 6 :: Repository Testing with [@DataJpaTest](https://docs.spring.io/spring-boot/docs/current/reference/html/spring-boot-features.html#boot-features-testing-spring-boot-applications-testing-autoconfigured-jpa-test)
+Working with Database in Spring Boot Application by using [Spring Data JPA](https://spring.io/projects/spring-data-jpa)
 
+**1. Create Entity class = User.java**
+```
+@Entity
+public class User {
+
+    @Id
+    @GeneratedValue
+    private int id;
+    private String name;
+
+    // Setter and getter methods
+}
+```
+
+**2. Create Repository class = UserRepository.java**
+```
+public interface UserRepository extends CrudRepository<User, Integer> {
+}
+```
+
+**3. Create repository test with @DataJpaTest**
+```
+@DataJpaTest
+class UserRepositoryTest {
+
+    @Autowired
+    private TestEntityManager entityManager;
+
+    @Autowired
+    private UserRepository repository;
+
+    @Test
+    public void getUserById1() {
+        User newUser = new User();
+        newUser.setName("Demo");
+        this.entityManager.persist(newUser);
+
+        Optional<User> user = this.repository.findById(1);
+        assertEquals(1, user.get().getId());
+        assertEquals("Demo", user.get().getName());
+    }
+
+}
+```
+**Run all test in command line Again !!**
+```
+$gradlew test
+```
 
 ## Step 7 :: Gateway Testing with [WireMock](http://wiremock.org/)
