@@ -100,7 +100,44 @@ $gradlew test
 And see test result in file `build/reports/tests/test/index.html`
 
 ## Step 5 :: Service Testing with Junit and Mockito
+* Move business logic from Controller to Service layer
+* Create new service class = UserService.java
 
+```
+@Service
+public class UserService {
+
+    public UserResponse getUserById(int id) {
+        UserResponse userResponse = new UserResponse();
+        userResponse.setId(id);
+        userResponse.setName("Demo name");
+        return userResponse;
+    }
+
+}
+```
+
+Update UserController.java
+```
+@RestController
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @GetMapping("/user/{id}")
+    public UserResponse getUserById(@PathVariable String id) {
+        return userService.getUserById(Integer.parseInt(id));
+    }
+
+}
+```
+**Run all test in command line Again !!**
+```
+$gradlew test
+```
+
+> Your task = Make all tests pass !!!
 
 ## Step 6 :: Repository Testing with @DataJPA testing
 
