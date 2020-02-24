@@ -46,11 +46,23 @@ Open url=http://localhost:8080/user/1 in browser
 }
 ```
 
+**Create Test case for Controller Testing**
+```
+class UserControllerTest {
+
+    @Test
+    void getUserById(@Autowired TestRestTemplate restTemplate) {
+        UserResponse result = restTemplate.getForObject("/user/1", UserResponse.class);
+        assertEquals(1, result.getId());
+        assertEquals("Demo name", result.getName());
+    }
+}
+```
+
 **Run all test in command line**
 ```
 $gradlew test
 ```
-
 
 ## Step 4 :: Controller Testing with @MockWebMVC
 
