@@ -5,7 +5,7 @@ Create from [Spring Initializr](https://start.spring.io/) with some dependencies
 * Web
 * Spring Data JPA
 * H2
-* Lombok
+* spring-cloud-starter-contract-stub-runner
 
 ## Step 2 :: Let's start with Spring Boot
 * [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/html/)
