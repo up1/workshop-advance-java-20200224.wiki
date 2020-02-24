@@ -48,6 +48,7 @@ Open url=http://localhost:8080/user/1 in browser
 
 **Create Test case for Controller Testing**
 ```
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class UserControllerTest {
 
     @Test
@@ -65,8 +66,38 @@ $gradlew test
 ```
 And see test result in file `build/reports/tests/test/index.html`
 
-## Step 4 :: Controller Testing with @MockWebMVC
+## Step 4 :: Controller Testing with [@WebMvcTest](https://docs.spring.io/spring-boot/docs/current/reference/html/spring-boot-features.html#boot-features-testing-spring-boot-applications-testing-autoconfigured-mvc-tests)
 
+**Create Test case for Controller Testing with WebMvcTest**
+```
+@WebMvcTest(UserController.class)
+class UserControllerWebMvcTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @Test
+    void getUserById() throws Exception {
+        MvcResult mvcResult = this.mvc.perform(get("/user/1")
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String result = mvcResult.getResponse().getContentAsString();
+
+        JsonMapper mapper = new JsonMapper();
+        UserResponse userResponse = mapper.readValue(result, UserResponse.class);
+        assertEquals(1, userResponse.getId());
+        assertEquals("Demo name", userResponse.getName());
+    }
+}
+```
+
+**Run all test in command line**
+```
+$gradlew test
+```
+And see test result in file `build/reports/tests/test/index.html`
 
 ## Step 5 :: Service Testing with Junit and Mockito
 
