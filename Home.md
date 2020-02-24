@@ -10,17 +10,55 @@ Create from [Spring Initializr](https://start.spring.io/) with some dependencies
 ## Step 2 :: Let's start with Spring Boot
 * [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/html/)
 * [Structuring Your Code](https://docs.spring.io/spring-boot/docs/current/reference/html/using-spring-boot.html#using-boot-structuring-your-code)
+* [Testing](https://docs.spring.io/spring-boot/docs/current/reference/html/spring-boot-features.html#boot-features-testing)
 
-## Step 2 :: Controller Testing with @SpringBootTest
+## Step 3 :: Controller Testing with @SpringBootTest + TestRestTemplate
+* MOCK
+* RANDOM_PORT
+* DEFINED_PORT
+* NONE
+
+Create new controller = UserController.java
+```
+@RestController
+public class UserController {
+
+    @GetMapping("/user/{id}")
+    public UserResponse getUserById(@PathVariable String id) {
+        UserResponse userResponse = new UserResponse();
+        userResponse.setId(Integer.parseInt(id));
+        userResponse.setName("Demo name");
+        return userResponse;
+    }
+
+}
+```
+
+**Test your RESTful API with Spring boot**
+```
+$gradlew bootRun
+```
+Open url=http://localhost:8080/user/1 in browser
+```
+{
+  "id": 1,
+  "name": "Demo name"
+}
+```
+
+**Run all test in command line**
+```
+$gradlew test
+```
 
 
-## Step 3 :: Controller Testing with @MockWebMVC
+## Step 4 :: Controller Testing with @MockWebMVC
 
 
-## Step 4 :: Service Testing with Junit and Mockito
+## Step 5 :: Service Testing with Junit and Mockito
 
 
-## Step 5 :: Repository Testing with @DataJPA testing
+## Step 6 :: Repository Testing with @DataJPA testing
 
 
-## Step 6 :: Gateway Testing with [WireMock](http://wiremock.org/)
+## Step 7 :: Gateway Testing with [WireMock](http://wiremock.org/)
