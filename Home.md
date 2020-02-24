@@ -234,4 +234,66 @@ class UserRepositoryTest {
 $gradlew test
 ```
 
-## Step 7 :: Gateway Testing with [WireMock](http://wiremock.org/)
+## Step 7 :: Call Repository class from Service layer
+```
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public UserResponse getUserById(int id) {
+        Optional<User> user = userRepository.findById(id);
+        if(user.isPresent()) {
+            UserResponse userResponse = new UserResponse();
+            userResponse.setId(id);
+            userResponse.setName(user.get().getName());
+            return  userResponse;
+        }
+        throw new RuntimeException(String.format("User %d not found", id));
+    }
+
+}
+```
+
+**Run all test in command line Again !!**
+```
+$gradlew test
+```
+List of failure test cases
+* UserControllerTest
+* UserServiceTest
+
+**Try to fix test case !!**
+
+UserControllerTest :: working with Service layer
+```
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+class UserControllerTest {
+
+    @MockBean
+    private UserService userService;
+
+    @Test
+    void getUserById(@Autowired TestRestTemplate restTemplate) {
+        UserResponse stubUserResponse = new UserResponse();
+        stubUserResponse.setId(1);
+        stubUserResponse.setName("Demo name");
+        given(userService.getUserById(1))
+                .willReturn(stubUserResponse);
+
+        UserResponse result = restTemplate.getForObject("/user/1", UserResponse.class);
+        assertEquals(1, result.getId());
+        assertEquals("Demo name", result.getName());
+    }
+}
+```
+
+
+UserServiceTest :: working with Repository layer
+```
+```
+
+
+
+## Step 8 :: Gateway Testing with [WireMock](http://wiremock.org/)
