@@ -400,7 +400,7 @@ class PostGatewayTest {
 
 Modify file `/test/resources/application.properties`
 ```
-post.api.url=http://localhost:999
+post.api.url=http://localhost:9999
 
 ```
 
